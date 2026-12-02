@@ -1,6 +1,6 @@
 # P9：降维可视化、报告图表与日志汇总
 
-按《分工方案_无PPT版》实施。P9 不训练模型、不重提取特征、不制作 PPT。当前上游交付与缺项见 [p9_handoff.md](../docs/p9_handoff.md)，机器可读状态见 `results/p9/delivery_status.json`。
+机器可读状态见 `results/p9/delivery_status.json`。
 
 实际上交范围见 [p9_submission_checklist.md](../docs/p9_submission_checklist.md)。代码与 README 放 GitHub；云盘精简包只放正式图表与交付文档。下面提到的坐标、哈希、输入验收和逐单元格 manifest 是脚本运行时生成的本地材料，可按需复现，不要求重复上传。PNG 和 SVG 两种正式图格式都保留。
 
