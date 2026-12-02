@@ -138,3 +138,48 @@ def test_bad_log_reports_source_line(tmp_path):
     (tmp_path / "P2_runs.jsonl").write_text('{"name":"ok"}\nnot json\n')
     with pytest.raises(ValueError, match="P2_runs.jsonl:2"):
         summarize(tmp_path, tmp_path / "ckpt", tmp_path / "out")
+
+
+@pytest.fixture
+def p8_source(tmp_path):
+    rows = []
+    for i, setting in enumerate(("pretrained", "lit", "lora_r8", "lora_r16")):
+        for component, cumulative in ((1, .1), (10, .3), (50, .6+i*.01), (100, 1.)):
+            rows.append(dict(dataset="coco", split="val", model="clip", setting=setting,
+                             cond="clean", modality="image", component=component, embed_dim=128,
+                             singular_value=(i+1)/component, cumulative_energy=cumulative))
+    # An unrelated test split must not affect a val caption's numerical claims.
+    rows.append({**rows[0], "split": "test", "singular_value": 99999.})
+    (tmp_path/"results").mkdir()
+    pd.DataFrame(rows).to_csv(tmp_path/"results/svd_spectra.csv", index=False)
+    return tmp_path
+
+
+def test_p8_caption_filters_split_and_settings(p8_source):
+    from viz.build_figure_docs import p8_caption, p8_data, p8_group
+    path = Path("svd_singular_value_coco_val_clip_image.png")
+    _, source, frame = p8_data(path, p8_source)
+    assert source == "results/svd_spectra.csv" and len(frame) == 16
+    _, observations = p8_caption(path, p8_source)
+    assert "pretrained（1.0000）" in observations[0]
+    assert "lora_r16（4.0000）" in observations[0]
+    assert "lora_r16（0.6300）" in observations[1]
+    assert "99999" not in "".join(observations)
+    assert p8_group(Path("svd_perturbation_flickr_test_siglip_lora_r16.png"))["setting"] == "lora_r16"
+
+
+def test_p8_preserves_existing_and_upstream_figure_numbers(p8_source):
+    from PIL import Image
+    from viz.build_figure_docs import build_docs
+    root = p8_source
+    folder, docs = root/"results/figs/p8", root/"docs"
+    folder.mkdir(parents=True)
+    docs.mkdir()
+    stem = "svd_singular_value_coco_val_clip_image"
+    Image.new("RGB", (4, 4)).save(folder/(stem+".png"), dpi=(300, 300))
+    pd.DataFrame([dict(figure="P8-VAL-01", file_stem=stem, source="svd_spectra.csv")]).to_csv(folder/"svd_figures_val.csv", index=False)
+    pd.DataFrame([{"图号": "F021", "文件路径": "results/figs/p8/"+stem+".png"}]).to_csv(docs/"figure_index.csv", index=False)
+    rows, _ = build_docs(root, root/"results/p9", docs)
+    assert len(rows) == 1
+    assert rows[0]["图号"] == "F021" and rows[0]["上游图号"] == "P8-VAL-01"
+    assert rows[0]["生成脚本"] == "analysis/plot_svd.py"

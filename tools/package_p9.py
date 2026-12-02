@@ -32,11 +32,11 @@ def package(out):
                                              "sha256": sha256(p)} for p in files]}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p in files: z.write(p, p.relative_to(root).as_posix())
-        z.writestr("P9_README.txt", "P9 精简交付包\n先阅读 docs/p9_submission_checklist.md 与 docs/p9_handoff.md。\n"
+        z.writestr("P9_README.txt", "P9 交付包\n先阅读 docs/p9_submission_checklist.md 与 docs/p9_handoff.md。\n"
                    "代码与复现说明：https://github.com/Eurekahah/mmrep/pull/2\n"
                    "本包只放正式 PNG/SVG、报告表格、图注、全组图号索引、核查记录和日志汇总。\n"
                    "原始特征、权重、他人原始结果、坐标缓存及机器检查 JSON 不重复上交。\n"
-                   "P3/P6 日志已补齐；仍待 P8 的 SVD 表/图和总表，补齐后再更新报告材料。\n")
+                   "包含 86 张降维图、9 份报告表格、249 张图的索引/图注、一致性记录及实验日志汇总。\n")
     # Read every member back and compare the digest, not just ZIP's central directory.
     import hashlib
     with zipfile.ZipFile(out) as z:
@@ -51,5 +51,5 @@ def package(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=REPO_ROOT.parent/"P9_交付_精简版_2026-11-27.zip")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT.parent/"P9_交付_2026-12-02.zip")
     package(parser.parse_args().out)

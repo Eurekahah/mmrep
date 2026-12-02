@@ -77,7 +77,9 @@ python -m tools.summarize_logs
 
 `docs/figure_index.csv` 为已收到的组内 PNG 分配稳定图号；同名 SVG/PDF 共用图号。`docs/figure_captions.md` 提供图注和基于来源记录的描述。未提供生成脚本或数值来源的上游图会明确标记；不冒称重新运行过上游脚本。
 
-一致性检查以种子 42 随机抽查 10 个表格数字与 10 张 P9 图，核对原始值、显示值、输入/输出哈希、坐标和图片规格，结果写入 `docs/consistency_check.md` / `.json`。是否满足最终全组交付，还需查看缺项清单。
+P8 到齐后，将其交付包中的 `results/` 按原结构解压。P9 按 `svd_figures_val.csv` / `svd_figures_test.csv` 保留 `P8-VAL-*` / `P8-TEST-*` 原图号，同时继续分配稳定的全组图号。SVD 图注按文件名筛选数据集、split、模型、设置与模态，直接回查对应谱/能量 CSV；不重画或修改 P8 图。P8 的 SVD 文本采用 5N 条 caption，P9 的二维投影采用 N 条首 caption。
+
+一致性检查以种子 42 按表分层随机抽查 10 个数字，保证新增 SVD/strength 表被覆盖；P8 到齐后抽 5 张 P9、3 张 P8、P5/P7 各 1 张图。P9 图核对来源、坐标和图片规格；上游图核对 CSV、脚本、图号和原始图片信息，保留各自的分辨率口径。结果写入 `docs/consistency_check.md` / `.json`；只有 Markdown 随交付包提交。
 
 ## 日志汇总
 

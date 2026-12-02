@@ -1,0 +1,36 @@
+<!-- Source: results/summary_table.xlsx#strength; ratios are formatted as percentages only for recall/accuracy. -->
+
+| dataset | split | model | setting | cond | i2t_R1 | t2i_R1 | align_cos | align_w | gap |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| flickr | val | clip | lit | noise_hi | 59.3% | 48.3% | 0.7549 | 1.5098 | 0.8987 |
+| flickr | val | clip | lit | noise_lo | 80.0% | 63.7% | 0.7363 | 1.4725 | 0.8389 |
+| flickr | val | clip | lit | occl_hi | 33.2% | 29.8% | 0.7856 | 1.5712 | 0.9098 |
+| flickr | val | clip | lit | occl_lo | 72.9% | 58.4% | 0.7422 | 1.4845 | 0.8442 |
+| flickr | val | clip | lora_r16 | noise_hi | 66.1% | 54.0% | 0.6950 | 1.3901 | 0.8968 |
+| flickr | val | clip | lora_r16 | noise_lo | 85.9% | 71.2% | 0.6747 | 1.3493 | 0.8509 |
+| flickr | val | clip | lora_r16 | occl_hi | 37.3% | 32.4% | 0.7353 | 1.4706 | 0.9196 |
+| flickr | val | clip | lora_r16 | occl_lo | 81.9% | 66.4% | 0.6790 | 1.3580 | 0.8482 |
+| flickr | val | clip | lora_r8 | noise_hi | 68.4% | 54.1% | 0.6952 | 1.3904 | 0.9038 |
+| flickr | val | clip | lora_r8 | noise_lo | 86.6% | 72.0% | 0.6763 | 1.3525 | 0.8611 |
+| flickr | val | clip | lora_r8 | occl_hi | 38.0% | 33.1% | 0.7372 | 1.4743 | 0.9310 |
+| flickr | val | clip | lora_r8 | occl_lo | 81.4% | 66.7% | 0.6814 | 1.3628 | 0.8602 |
+| flickr | val | clip | pretrained | noise_hi | 60.6% | 44.8% | 0.6895 | 1.3790 | 0.8726 |
+| flickr | val | clip | pretrained | noise_lo | 79.1% | 58.2% | 0.6773 | 1.3546 | 0.8073 |
+| flickr | val | clip | pretrained | occl_hi | 35.4% | 28.7% | 0.7323 | 1.4647 | 0.9021 |
+| flickr | val | clip | pretrained | occl_lo | 71.9% | 54.8% | 0.6873 | 1.3747 | 0.8210 |
+| flickr | val | siglip | lit | noise_hi | 61.9% | 53.3% | 0.8622 | 1.7243 | 1.0867 |
+| flickr | val | siglip | lit | noise_lo | 87.6% | 72.6% | 0.8272 | 1.6544 | 1.0349 |
+| flickr | val | siglip | lit | occl_hi | 45.6% | 34.9% | 0.8690 | 1.7381 | 1.0539 |
+| flickr | val | siglip | lit | occl_lo | 81.7% | 67.6% | 0.8322 | 1.6644 | 1.0343 |
+| flickr | val | siglip | lora_r16 | noise_hi | 64.1% | 55.7% | 0.8568 | 1.7136 | 1.0888 |
+| flickr | val | siglip | lora_r16 | noise_lo | 89.3% | 76.4% | 0.8200 | 1.6399 | 1.0439 |
+| flickr | val | siglip | lora_r16 | occl_hi | 41.3% | 34.3% | 0.8796 | 1.7593 | 1.0746 |
+| flickr | val | siglip | lora_r16 | occl_lo | 83.3% | 69.7% | 0.8296 | 1.6592 | 1.0448 |
+| flickr | val | siglip | lora_r8 | noise_hi | 66.2% | 56.6% | 0.8543 | 1.7086 | 1.0855 |
+| flickr | val | siglip | lora_r8 | noise_lo | 88.8% | 76.2% | 0.8211 | 1.6423 | 1.0434 |
+| flickr | val | siglip | lora_r8 | occl_hi | 40.7% | 35.0% | 0.8754 | 1.7508 | 1.0695 |
+| flickr | val | siglip | lora_r8 | occl_lo | 83.9% | 70.5% | 0.8270 | 1.6540 | 1.0426 |
+| flickr | val | siglip | pretrained | noise_hi | 61.1% | 52.9% | 0.8714 | 1.7427 | 1.1021 |
+| flickr | val | siglip | pretrained | noise_lo | 85.7% | 71.5% | 0.8530 | 1.7060 | 1.0601 |
+| flickr | val | siglip | pretrained | occl_hi | 46.0% | 34.0% | 0.8855 | 1.7711 | 1.0755 |
+| flickr | val | siglip | pretrained | occl_lo | 80.7% | 66.6% | 0.8510 | 1.7019 | 1.0549 |

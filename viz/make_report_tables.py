@@ -31,7 +31,7 @@ SPECS = {
     "modality_gap": (["geometry_metrics.csv"], lambda c: c == "gap" or c.startswith("gap_")),
     "prototypes": (["prototype_metrics.csv"], lambda c: c.startswith("proto_")),
     "drift": (["drift_cosine.csv"], lambda c: c in ("mean", "std", "p5", "p50", "p95", "n")),
-    "svd": (["svd_energy.csv"], lambda c: bool(re.fullmatch(r"top\d+_energy", c)) or c in ("dims90", "dims95", "eff_rank", "dims90_ratio", "eff_rank_ratio")),
+    "svd": (["svd_energy.csv"], lambda c: bool(re.fullmatch(r"top\d+_energy", c)) or c in ("dims90", "dims95", "eff_rank", "dims90_ratio", "dims95_ratio", "eff_rank_ratio")),
 }
 
 
@@ -164,7 +164,7 @@ def build_tables(results, out):
     write_json(out / "manifest.json", manifest)
     status = "全部表格已生成" if manifest["complete"] else "当前为部分交付"
     atomic_text(out / "README.md", f"# P9 报告表格\n\n{status}。缺少：{', '.join(missing) or '无'}。总表：{'已收到' if workbook.exists() else '未收到'}。\n\n"
-                "CSV 与 Markdown 使用相同的显示数值；原始数值、来源文件和行号保存在 manifest.json。源文件不被改写。\n\n"
+                "CSV 与 Markdown 使用相同的显示数值；原始数值、来源文件和行号保存在本地生成的 manifest.json，供核查使用，不随精简交付包提交。源文件不被改写。\n\n"
                 + "\n".join(f"- [{t['name']}]({t['name']}.md)：{t['rows']} 行" for t in tables) + "\n"
                 + ("\n检测到总表与原始 CSV 冲突：\n" + "\n".join(conflicts) if conflicts else ""))
     if conflicts:
